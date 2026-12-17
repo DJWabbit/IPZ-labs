@@ -1,0 +1,48 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="440"
+    Title="Кошик"
+    Width="800"
+    WindowStartupLocation="CenterOwner"
+    x:Class="lab4_4.CartWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Style="{StaticResource TitleStyle}" Text="Ваш кошик" />
+        <ProgressBar Grid.Row="1" IsIndeterminate="True" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Items}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding Name}" Header="Назва" Width="2*" />
+                <DataGridTextColumn Binding="{Binding Category}" Header="Категорія" Width="1.5*" />
+                <DataGridTextColumn Binding="{Binding PriceText}" Header="Ціна" Width="90" />
+                <DataGridTemplateColumn Width="110">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Click="RemoveClick" Content="Видалити" Style="{StaticResource SmallSecondaryButton}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="3" LastChildFill="False" Margin="0,10,0,0">
+            <StackPanel DockPanel.Dock="Left">
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding TotalText}" />
+                <TextBlock Style="{StaticResource MutedStyle}" Text="{Binding StatusText}" />
+            </StackPanel>
+            <Button Click="CloseClick" Content="Закрити" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" />
+            <Button Click="ReceiptClick" Content="Отримати чек" DockPanel.Dock="Right" IsEnabled="{Binding IsIdle}" />
+        </DockPanel>
+    </Grid>
+</Window>
