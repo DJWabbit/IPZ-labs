@@ -1,0 +1,28 @@
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+
+# Build output
+[Bb]in/
+[Oo]bj/
+TestResults/
+
+# Logs
+*.log
+
+# SQLite temporary files
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Office lock files
+~$*
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
